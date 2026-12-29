@@ -4,7 +4,11 @@
 
 Local-first video review for small teams. Annotate frames, share a guest link, track replies and compare feedback across cuts. Chinese interface, no mandatory account. MIT licensed.
 
-![DingFrame home](preview.jpg)
+## 30 秒演示 · Watch Demo
+
+https://github.com/user-attachments/assets/7cde6ed1-9fab-4406-bc5b-d70598ba2b57
+
+片名挡住了帆船？看看团队如何圈出问题、回复意见，再用同一条链接查看新版。 [在本机试用 DingFrame →](#在本机试用)
 
 ## 选一个头像加入讨论
 
