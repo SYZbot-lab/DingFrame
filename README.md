@@ -6,7 +6,11 @@ Local-first video review for small teams. Annotate frames, share a guest link, t
 
 ## 30 秒演示 · Watch Demo
 
-https://github.com/user-attachments/assets/6534eb13-ae73-4a1c-be4f-3037c057a64a
+
+
+https://github.com/user-attachments/assets/c157c906-931c-448e-972e-010ea7c69b21
+
+
 
 片名挡住了帆船？看看团队如何圈出问题、回复意见，再用同一条链接查看新版。 [在本机试用 DingFrame →](#在本机试用)
 
