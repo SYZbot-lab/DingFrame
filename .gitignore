@@ -1,0 +1,12 @@
+dist/
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+wrangler.toml
+*.sqlite*
+*.db
+*.mp4
+*.mov
+*.webm
+.DS_Store

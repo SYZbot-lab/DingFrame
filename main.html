@@ -1,0 +1,117 @@
+<header>
+  <a class="brand" href="/?home=1" target="_blank" rel="noopener" title="在新标签页打开亮帧首页" aria-label="亮帧首页"><span>亮帧</span></a>
+  <div class="divider"></div>
+  <button id="rename" title="修改片名"><span id="title">未打开视频</span><i data-i="pencil"></i></button>
+  <button id="versions" hidden title="切换版本或上传新版">V1 ▾</button>
+  <input id="newCutFile" type="file" accept="video/*,.mov,.mp4,.m4v,.webm" hidden>
+  <div class="spacer"></div>
+  <span id="mode" hidden>离线副本</span>
+  <button id="cloudBadge" hidden>在线讨论</button><span id="saveState"></span>
+  <button id="projects" title="我的项目" aria-label="我的项目"><i data-i="film"></i><span>我的项目</span><b id="inboxCount" hidden></b></button>
+  <button id="open" class="btn outline" title="打开本地视频，也可以直接拖入文件"><i data-i="folder"></i><span>打开视频</span></button>
+  <div id="moreWrap">
+    <button id="more" class="btn outline" aria-expanded="false" aria-controls="moreMenu" aria-label="更多"><i data-i="more"></i><span>更多</span></button>
+    <div id="moreMenu" role="group" aria-label="更多操作" hidden>
+      <button id="management" hidden><i data-i="copy"></i><span>管理链接<small id="managementHint">仅供自己换设备使用</small></span></button>
+      <button id="textOut"><i data-i="copy"></i><span>复制全部反馈文字</span><small aria-hidden="true"></small></button>
+      <button id="bundle" aria-label="导出互动看片页"><i data-i="film"></i><span>导出互动看片页<small id="bundleHint"></small></span></button>
+      <div id="selectionTools" hidden>
+        <label><input type="checkbox" id="onlyPending">仅待处理</label>
+        <button id="shareSelection">分享所选</button>
+      </div>
+    </div>
+  </div>
+  <button id="createLink" class="btn primary" title="上传完整视频和已提交的反馈，持有链接的人均可观看、标注和回复"><i data-i="share"></i><span>发起看片</span></button>
+  <button id="creatorButton" hidden aria-label="设置发起人名字和头像"></button>
+  <input type="file" id="file" accept="video/*,.mov,.mp4,.m4v,.webm" hidden>
+</header>
+<main>
+  <section class="viewer">
+    <div id="stage">
+      <div id="picture">
+        <video id="video" playsinline preload="auto"></video>
+        <canvas id="ink" aria-label="视频画面，单击播放或暂停"></canvas>
+      </div>
+      <div id="loader"><span class="spinner"></span> 正在读取视频</div>
+      <button id="start" hidden>
+        <span id="resumeCount"></span><strong id="resumeTitle"></strong>
+        <span class="newDesk heroText"><strong>Lightframe</strong><span>亮帧　协作看片台</span></span>
+        <span class="choose"><i data-i="folder"></i><span class="newDesk">选择本地视频</span><span id="chooseAgain">重新选择原视频</span></span><small id="resumeInfo"></small>
+        <small class="newDesk">也可以把视频拖到这里，确认发起后才上传</small>
+        <span class="newDesk frameArt" aria-hidden="true"></span>
+      </button>
+      <div class="steps"><div><b>01</b>标注画面<small>暂停视频，在画面上圈出修改位置</small></div><div><b>02</b>发起看片<small>把链接发给同事，打开就能参与讨论</small></div><div><b>03</b>跟进修改<small>查看未读回复，逐条确认处理进度</small></div></div>
+      <button id="returnTo" hidden><i data-i="pin"></i><span></span></button>
+      <div id="overlay" hidden></div>
+    </div>
+    <div id="transport">
+      <div id="drawing" role="group" aria-label="标注工具" hidden>
+        <button data-tool="pen" title="画笔"><i data-i="pen"></i></button>
+        <button data-tool="circle" title="圈选"><i data-i="circle"></i></button>
+        <button data-tool="rect" title="矩形"><i data-i="rect"></i></button>
+        <button data-tool="arrow" title="箭头"><i data-i="arrow"></i></button>
+        <span class="divider"></span>
+        <button data-color="#ff574d" title="朱红"></button><button data-color="#ffdc46" title="黄色"></button><button data-color="#50f4db" title="薄荷"></button>
+        <span class="divider"></span>
+        <button id="undo" title="撤销上一步"><i data-i="undo"></i></button>
+        <button id="drawDone">完成</button>
+      </div>
+      <div class="cluster left">
+        <button id="clock" title="点击跳转时间，末两位为帧数"><span id="now">00:00:00</span><span class="slash">/</span><span id="end">00:00:00</span></button>
+        <button id="mute" class="iconbtn" title="静音 M"><i data-i="volume"></i></button>
+        <input id="volume" aria-label="音量" type="range" min="0" max="100" value="100">
+      </div>
+      <div class="cluster center">
+        <button id="prev" class="iconbtn" title="上一帧 ←"><i data-i="prev"></i></button>
+        <button id="play" title="播放或暂停 空格"><i data-i="play"></i></button>
+        <button id="next" class="iconbtn" title="下一帧 →"><i data-i="next"></i></button>
+      </div>
+      <div class="cluster right">
+        <button id="draw" class="toolbtn" title="在这一帧画标注 D"><i data-i="pen"></i><span>画面标注</span><kbd aria-hidden="true">D</kbd></button>
+        <div class="relative"><button id="speed" title="播放速度" aria-label="播放速度">1.0×</button><div id="rates" class="menu" hidden></div></div>
+        <button id="full" class="iconbtn" title="全屏 F"><i data-i="full"></i></button>
+      </div>
+    </div>
+    <div id="timeline" tabindex="0" role="slider" aria-label="播放进度" aria-valuemin="0">
+      <div id="ruler"></div>
+      <div id="tracks"><div id="strip"></div><canvas id="wave"></canvas><div id="selection" hidden></div></div>
+      <div id="pins"></div>
+      <div id="head"></div>
+      <div id="hover" hidden><div></div><span></span></div>
+    </div>
+    <footer>
+      <div class="filedata"><i data-i="film"></i><span id="size"></span><b></b><button id="fps" title="设置帧率"></button></div>
+      <div class="spacer"></div>
+      <div class="hints"><span><kbd>空格</kbd>播放 / 暂停</span><span><kbd>←</kbd><kbd>→</kbd>逐帧</span><span><kbd>C</kbd>写反馈</span></div>
+      <button id="keys" title="所有快捷键 ?"><i data-i="keyboard"></i>快捷键</button>
+    </footer>
+  </section>
+  <aside>
+    <div class="railhead"><h1>反馈列表</h1><span id="total">0</span><div class="spacer"></div><button id="sort" title="切换排列顺序"><i data-i="sort"></i><span>按时间码</span></button></div>
+    <div id="reviewMeter" hidden><div><span id="progressLabel"></span><button id="jumpUnread" hidden></button><button id="markRead" hidden>全部已读</button></div><progress id="doneMeter" max="1" value="0"></progress></div>
+    <div id="tabs"><button data-filter="all" class="active">全部</button><button data-filter="todo">待处理</button><button data-filter="done">已完成</button><div class="spacer"></div><button id="onlyFlag" title="只看重点"><i data-i="flag"></i>重点</button></div>
+    <div id="feed" tabindex="-1"></div>
+    <div id="bottom">
+      <div id="editor">
+        <div class="stampbar">
+          <button id="stamp" title="回到反馈所在画面"><i data-i="time"></i><span>00:00:00</span></button>
+          <button id="range" title="标出一段时间 I / O"><i data-i="range"></i><span>选片段</span></button>
+          <div class="spacer"></div>
+          <button id="cancel" title="取消这条反馈" hidden><i data-i="x"></i></button>
+        </div>
+        <div id="notice" hidden></div>
+        <textarea rows="3" id="text" maxlength="3000" placeholder="在这一帧写下反馈…" aria-label="反馈内容"></textarea>
+        <div class="actions">
+          <button id="flag" title="标为重点"><i data-i="flag"></i>重点</button>
+          <button id="sketch" title="添加画面标注"><i data-i="pen"></i><span>画面标注</span></button>
+          <div class="spacer"></div>
+          <button id="add" class="btn primary"><span>添加反馈</span><i data-i="enter"></i></button>
+        </div>
+      </div>
+      <div class="tip" id="tip">输入时自动暂停<span>·</span>Shift + Enter 换行</div>
+    </div>
+  </aside>
+</main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden><i data-i="folder"></i>松开以打开视频</div>

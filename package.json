@@ -1,0 +1,13 @@
+{
+  "name": "lightframe",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node dev.mjs",
+    "test": "node build.mjs && node --test smoke.test.mjs"
+  }
+}
