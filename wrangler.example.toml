@@ -1,4 +1,4 @@
-name = "lightframe"
+name = "dingframe"
 main = "dist/worker.js"
 compatibility_date = "2025-09-01"
 
@@ -7,7 +7,7 @@ command = "npm run build"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "lightframe"
+database_name = "dingframe"
 database_id = "REPLACE_WITH_YOUR_D1_ID"
 
 [[r2_buckets]]

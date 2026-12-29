@@ -10,7 +10,7 @@ test('blank studio contains no embedded project or media',async()=>{
   assert.ok(page.includes('id="movie"></script>'));
   assert.ok(page.includes('id="seed">{}</script>'));
   assert.ok(!page.includes('@@MOVIE@@'));
-  assert.ok(page.includes('Lightframe'));
+  assert.ok(page.includes('DingFrame'));
 });
 test('email login is opt-in',async()=>{
   assert.deepEqual(await (await get('/mail/status')).json(),{enabled:false});

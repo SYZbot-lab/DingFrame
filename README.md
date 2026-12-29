@@ -1,18 +1,24 @@
-# 亮帧 Lightframe
+# 盯帧 DingFrame
 
 **把修改意见留在对应的画面上。** 拖入视频，暂停在需要修改的位置，画出范围、写下意见。确认发起看片后，把一个链接发给团队。同事可以直接在浏览器里标注和回复。
 
 Local-first video review for small teams. Annotate frames, share a guest link, track replies and compare feedback across cuts. Chinese interface, no mandatory account. MIT licensed.
 
-![Lightframe home](preview.jpg)
+![DingFrame home](preview.jpg)
+
+## 选一个头像加入讨论
+
+发起人和访客共用 18 款原创头像。选好头像，填上昵称，队友就能在标注、反馈和回复旁认出你。
+
+![盯帧头像图鉴](portraits.svg)
 
 ## 在本机试用
 
 需要 Node.js 24 或更新版本。使用 Node 内置模块，无需安装第三方依赖。
 
 ```sh
-git clone https://github.com/James12340669/lightframe.git
-cd lightframe
+git clone https://github.com/James12340669/DingFrame.git
+cd DingFrame
 npm test
 npm start
 ```
@@ -28,12 +34,12 @@ npm start
 
 需要自行部署服务端。静态托管只能展示本地界面。下面以 Cloudflare Workers、D1 和 R2 为例，需先安装 Wrangler 并登录自己的 Cloudflare 账号。
 
-1. 新建空白 D1 数据库 `lightframe` 和私有 R2 存储桶。复制 `wrangler.example.toml` 为 `wrangler.toml`，填入数据库 ID 和存储桶名。保留绑定名 `DB` 和 `BUCKET`。
+1. 新建空白 D1 数据库 `dingframe` 和私有 R2 存储桶。复制 `wrangler.example.toml` 为 `wrangler.toml`，填入数据库 ID 和存储桶名。保留绑定名 `DB` 和 `BUCKET`。
 2. 只对新建的空数据库执行一次初始化。部署前检查 Wrangler 当前账号和目标资源。
 
 ```sh
 npm run build
-wrangler d1 execute lightframe --remote --file=schema.sql
+wrangler d1 execute dingframe --remote --file=schema.sql
 wrangler deploy
 ```
 
@@ -50,6 +56,7 @@ wrangler deploy
 | --- | --- |
 | `app.js`、`main.html`、`shell.html` | 播放器、时间线、标注和反馈编辑 |
 | `online.js`、`recovery.js` | 分享、版本、未读状态和本机恢复 |
+| `avatars.mjs` | 原创 SVG 头像，按固定编号显示在新旧讨论中 |
 | `style.css`、`brand.css` | 看片界面与首页视觉 |
 | `worker.js`、`schema.sql` | 服务端路由、访客页面和数据库 |
 | `build.mjs`、`dev.mjs` | 生成独立页面、Worker 和本机演示环境 |

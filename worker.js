@@ -310,7 +310,7 @@ async function mailAuth(req,env,op){
   let sent;
   try{
    sent=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},
-    body:JSON.stringify({from:env.MAIL_FROM||'看片台 <onboarding@resend.dev>',to:[address],subject:'亮帧 Lightframe · 看片台登录验证码',text:'你的看片台验证码为 '+code+'，5 分钟内有效，仅限本人登录使用。请勿转发。如果不是你本人操作，请忽略本邮件。'}),signal:AbortSignal.timeout(12000)})
+    body:JSON.stringify({from:env.MAIL_FROM||'看片台 <onboarding@resend.dev>',to:[address],subject:'盯帧 DingFrame · 看片台登录验证码',text:'你的看片台验证码为 '+code+'，5 分钟内有效，仅限本人登录使用。请勿转发。如果不是你本人操作，请忽略本邮件。'}),signal:AbortSignal.timeout(12000)})
   }catch{}
   if(!sent?.ok)fail('邮件未能发出，请稍后再试或检查发信配置。',503);
   return json({proof})
@@ -361,7 +361,7 @@ export default {async fetch(req,env){
 const brandStyle=/* BRAND_STYLE */ "";
 const frame=(main,script='',style='')=>`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMSIgeT0iNSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjM4IiByeD0iOSIgZmlsbD0iIzE5MTkxOSIvPjxwYXRoIGZpbGw9IiNmZjY3MWYiIGQ9Ik0xOCAxM0wzNiAyNCAxOCAzNVoiLz48L3N2Zz4=">
-<title>亮帧 Lightframe · 在线反馈</title>
+<title>盯帧 DingFrame · 在线反馈</title>
 <style>
 :root{color-scheme:dark;--base:#101113;--side:#18191c;--rail:#2b2d32;--dim:#a8acb5;--fg:#f4f5f6;--lime:#ffffff;--mono:"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -381,7 +381,7 @@ code{font:600 28px var(--mono);padding:12px 0;color:var(--lime);display:block;le
 ${style}
 ${brandStyle}
 </style></head><body>
-<header><div class="brand" aria-label="亮帧 Lightframe"><span>亮帧</span></div><div id="name">在线反馈</div><select id="cuts" hidden aria-label="切换视频版本"></select><button hidden id="latestCut"></button><div id="sync"></div><button id="identity" title="修改名字和头像" aria-label="修改名字和头像" hidden></button></header>
+<header><div class="brand" aria-label="盯帧 DingFrame"><span>盯帧</span></div><div id="name">在线反馈</div><select id="cuts" hidden aria-label="切换视频版本"></select><button hidden id="latestCut"></button><div id="sync"></div><button id="identity" title="修改名字和头像" aria-label="修改名字和头像" hidden></button></header>
 ${main}
 <script>
 const $=id=>document.getElementById(id);
@@ -509,7 +509,7 @@ article p{margin:10px 0 14px;color:var(--fg);white-space:pre-line}
 @media(max-height:520px) and (max-width:800px){#desk{position:relative}#screen{height:53vh}}
 `;
 const watchPage=frame(`<section id="gate" hidden>
- <div class="welcome">Lightframe<small>亮帧　协作看片台</small></div><form id="join" class="box">
+ <div class="welcome">DingFrame<small>盯帧　协作看片台</small></div><form id="join" class="box">
   <h1 id="joinTitle">你希望大家怎么称呼你？</h1>
   <p>名字和头像会显示在你发出的反馈和回复旁。</p>
   <label for="nickname">名字或昵称</label>
@@ -925,7 +925,7 @@ function apply(j){
  if(j.data){
   creator=j.data.creator||null;
   notes=j.data.notes;fps=j.data.fps;version=j.version;messages=[];last=0;
-  $('name').textContent=j.data.title;document.title=j.data.title+' · 亮帧 Lightframe';
+  $('name').textContent=j.data.title;document.title=j.data.title+' · 盯帧 DingFrame';
   $('message').hidden=true;$('watch').hidden=!$('gate').hidden;
   if(!v.getAttribute('src'))v.src='/video/'+id;
   if(!active())current='';render();paint()

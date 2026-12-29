@@ -70,7 +70,7 @@ function promptValue(heading,value,desc,confirm,maxLength=60){
   $('ask').select();$('ok').onclick=()=>{if(confirm($('ask').value.trim())!==false)modal.close();else{$('ask').style.borderColor='#ff886d';$('ask').select()}};
   $('ask').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('ok').click()};
 }
-function setTitle(t){title=t;$('title').textContent=t;document.title=t+' · 亮帧 Lightframe'}
+function setTitle(t){title=t;$('title').textContent=t;document.title=t+' · 盯帧 DingFrame'}
 $('rename').onclick=()=>promptValue('修改片名',title,'这个名称会用于导出的反馈和文件名。',s=>{if(!s)return false;setTitle(s);save()});
 function save(){
   if(!key||!ready)return;
@@ -777,7 +777,7 @@ async function bundle(arr,pending){
  const token=busy('正在打包看片页');
  try{
   const json=JSON.stringify({key:'share-'+uid(),title,fps,shared:true,strip:project.strip||'',wave:project.wave||[],mime:project.mime||'video/mp4',notes:arr}).replaceAll('<','\\u003c');
-  const header=document.head.cloneNode(true);header.querySelector('title').textContent='亮帧 Lightframe';
+  const header=document.head.cloneNode(true);header.querySelector('title').textContent='盯帧 DingFrame';
   const parts=['<!doctype html><html lang="zh-CN">',header.outerHTML,'<body><noscript>请在电脑上用浏览器打开这个文件，并启用 JavaScript。</noscript><div id="app"></div><script type="application/json" id="seed">',json,'<\/script><script type="application/octet-stream" id="movie">'];
   // Each non-final slice must be a multiple of three so the base64 pieces concatenate.
   const slice=3*1024*1024;
